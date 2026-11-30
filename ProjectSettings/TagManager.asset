@@ -6,6 +6,7 @@ TagManager:
   tags:
   - break1
   - ExitTag
+  - Enemy
   layers:
   - Default
   - TransparentFX

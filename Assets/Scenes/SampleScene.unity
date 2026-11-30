@@ -11174,7 +11174,7 @@ GameObject:
   - component: {fileID: 1236426659}
   m_Layer: 8
   m_Name: Enemy 1
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -46468,7 +46468,7 @@ Tilemap:
     m_Data: {fileID: 1413052513718091318, guid: d7a4e5f356baa3c46bdfc75631c51bc2, type: 3}
   m_TileMatrixArray:
   - serializedVersion: 2
-    m_RefCount: 3961
+    m_RefCount: 3483
     m_Data:
       e00: 1
       e01: 0

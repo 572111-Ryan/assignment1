@@ -1,3 +1,4 @@
+using JetBrains.Annotations;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -47,6 +48,7 @@ public class Player : MonoBehaviour
     bool shieldless;
     bool hitEnemy;
     public Transform TPhere;
+    int destroySelf;
 
     //random bug - when the enemy is colliding with me on any direction my y axis is blocked and i can only move left or right until the collision stops
 
@@ -63,6 +65,7 @@ public class Player : MonoBehaviour
 
     void Update()
     {
+        
         Vecs();
         Moving();
         Charging();
@@ -77,7 +80,10 @@ public class Player : MonoBehaviour
         HasHitEnemy();
         HitEnemyDirectional();
         CurrentPos();
-
+        if (destroySelf == 1)
+        {
+            Destroy(player);
+        }
     }
     
     
@@ -521,7 +527,18 @@ public class Player : MonoBehaviour
         {
             player.gameObject.transform.position = TPhere.position;
         }
+        if (collision.gameObject.tag == ("Enemy") && shieldless == false)
+        {
+            StartCoroutine(waitTwoSeconds());
+        }
+        if (collision.gameObject.tag == ("Enemy") && shieldless == true)
+        {
+            destroySelf = 1;
+        }
     }
+    
+      
+    
 
 
     public bool RayCheckRight(float xoffs, float yoffs)
